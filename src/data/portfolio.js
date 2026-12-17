@@ -38,9 +38,9 @@ export const projects = [
     title: 'ARGUS',
     category: 'AI / ML',
     description:
-      'A deterministic compiler turns a written spec straight into a Blender scene — geometry, materials, lighting, camera. An LLM fallback (Gemini) covers whatever the compiler can’t, and an automated visual-QA loop catches and fixes bad renders before they ship.',
+      'Turns a text prompt into a 3D asset in Blender. The pipeline plans the scene, renders it from several angles, and repairs parts that fail its visual checks. See the README for the pipeline and setup.',
     tech: ['Python', 'Blender', 'Gemini', 'Scene-graph compiler'],
-    link: '',
+    link: 'https://github.com/Beast-1/ARGUS#how-it-works',
     status: 'Flagship',
   },
   {
@@ -85,9 +85,9 @@ export const projects = [
     title: 'Project N.E.V.A',
     category: 'AI / ML',
     description:
-      'A modular AI assistant with its own brain, memory, intent-recognition, and LLM-routing subsystems — built to pick the right model and the right tool per request instead of hardcoding one.',
+      'A Python voice assistant with conversation memory and model routing. Start with the architecture overview to see how speech input, model selection, and responses fit together.',
     tech: ['Python', 'LLM routing'],
-    link: '',
+    link: 'https://github.com/Beast-1/Project-NEVA#architecture',
     status: 'In Progress',
   },
   {
@@ -118,9 +118,9 @@ export const projects = [
     title: 'OCR System',
     category: 'AI / ML',
     description:
-      'A handwriting and print OCR pipeline pairing classical computer-vision preprocessing with OpenCV for recognition — built from the ground up rather than wrapped around an existing API.',
+      'I co-authored a study on recognizing handwritten characters. The paper compares classical machine learning classifiers with a convolutional neural network and explains how we tested them.',
     tech: ['Python', 'OpenCV', 'ML'],
-    link: '',
+    link: 'https://www.ijert.org/optical-character-recognition-systems-for-handwritten-text-ijertv15is041539',
     status: 'Complete',
   },
 ]
