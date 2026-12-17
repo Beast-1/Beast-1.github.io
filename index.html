@@ -1,43 +1,123 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f5f3" />
-
-    <title>Darpan Dahal — AI Engineer & Developer</title>
-    <meta
-      name="description"
-      content="Portfolio of Darpan Dahal, an AI engineer and developer based in Sikkim, India, building AI-driven systems and web products."
-    />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Darpan Dahal — AI Engineer & Developer" />
-    <meta
-      property="og:description"
-      content="Portfolio of Darpan Dahal, an AI engineer and developer based in Sikkim, India, building AI-driven systems and web products."
-    />
-    <meta property="og:image" content="/og-image.jpg" />
-    <meta property="og:url" content="https://Beast-1.github.io/" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Darpan Dahal — AI Engineer & Developer" />
-    <meta
-      name="twitter:description"
-      content="Portfolio of Darpan Dahal, an AI engineer and developer based in Sikkim, India, building AI-driven systems and web products."
-    />
-    <meta name="twitter:image" content="/og-image.jpg" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e18">
+  <meta name="description" content="Darpan Dahal builds AI systems and web products from Sikkim, India. Explore ARGUS, a prompt-to-3D pipeline for Blender, and his work for businesses in Namchi and Kalimpong.">
+  <title>Darpan Dahal — AI Engineer &amp; Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./motion.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <a class="signature" href="#top" aria-label="Darpan Dahal, home"><span aria-hidden="true">D<span class="slash">/</span>D</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="header-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+  </header>
+  <main id="main">
+    <section class="hero shell" id="top" aria-labelledby="hero-title">
+      <div class="hero-stage">
+        <div class="hero-scene" aria-hidden="true"><canvas class="wireform" data-scene="hero"></canvas></div>
+        <div class="hero-copy">
+          <p class="hero-identity"><strong>Darpan Dahal</strong><span>AI engineer &amp; full-stack developer</span></p>
+          <h1 id="hero-title">Ideas,<br>made real<span>.</span></h1>
+        </div>
+        <div class="scene-console">
+          <div class="scene-caption"><a href="#argus">Form study inspired by ARGUS <span aria-hidden="true">↘</span></a><span class="drag-hint">Drag to rotate</span></div>
+          <div class="scene-controls">
+            <div class="scene-modes" role="group" aria-label="Rendering mode">
+              <button type="button" data-mode="0" aria-pressed="false">Outline</button>
+              <button type="button" data-mode="1" aria-pressed="false">Mesh</button>
+              <button type="button" data-mode="2" aria-pressed="true">Surface</button>
+            </div>
+            <div class="scene-turn" role="group" aria-label="Rotate the 3D form">
+              <button type="button" data-turn="-1" aria-label="Rotate artwork left">←</button>
+              <button type="button" data-turn="1" aria-label="Rotate artwork right">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-footer">
+        <p>Based in Sikkim, India, Darpan builds AI tools that turn prompts into 3D assets and web apps for everything from renting a place to getting dinner delivered.</p>
+        <a class="button hero-link" href="#work">Selected work <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work-header shell">
+        <h2 id="work-title" class="scroll-title"><span>Selected</span> <span>work</span></h2>
+      </div>
+      <div class="work-stack shell">
+        <article class="project project-argus" id="argus">
+          <div class="project-copy">
+            <p class="project-kind">Text-to-3D</p>
+            <h3>ARGUS</h3>
+            <p>ARGUS turns prompts like “a weathered wooden crate with rope handles” into Blender assets. It checks renders from several angles and rebuilds any parts that fail before exporting a GLB.</p>
+            <p class="stack">Python · Blender · Gemini</p>
+            <a class="project-link" href="https://github.com/Beast-1/ARGUS#how-it-works">See how ARGUS works <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="project-art argus-art" aria-hidden="true"><canvas class="wireform" data-scene="argus"></canvas></div>
+        </article>
+        <article class="project project-rentire">
+          <div class="project-copy">
+            <p class="project-kind">Property marketplace</p>
+            <h3>Rentire</h3>
+            <p>Darpan built Rentire to make it easier to find a place in Namchi. It brings listings, accounts, and bookings together, with a flat commission per booking.</p>
+            <p class="stack">Cloudflare Workers · Supabase</p>
+            <a class="project-link" href="https://rentire.casuall.workers.dev">Visit Rentire <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="project-art product-art"><img src="./assets/rentire.webp" alt="Rentire property marketplace homepage" loading="lazy"></div>
+        </article>
+        <article class="project project-himalayan">
+          <div class="project-copy">
+            <p class="project-kind">Real estate platform</p>
+            <h3>Himalayan Properties</h3>
+            <p>Darpan built this property site for Kalimpong and the tools behind it. Staff receive invites through a Telegram bot and can review listings before they go public.</p>
+            <p class="stack">React · SEO · Telegram bot</p>
+            <a class="project-link" href="https://himalayanproperties.co.in">Visit Himalayan Properties <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="project-art product-art"><img src="./assets/himalayan-properties.webp" alt="Himalayan Properties real estate homepage" loading="lazy"></div>
+        </article>
+        <article class="project project-jpani" id="jpani">
+          <div class="project-copy">
+            <p class="project-kind">Delivery &amp; errands</p>
+            <h3>JPani</h3>
+            <p>Hot momos, a grocery run, or keys that need to get across town. Darpan built JPani’s web app so people in Namchi can book a delivery or send the team a custom errand.</p>
+            <p class="stack">TanStack Start · Supabase · Cloudflare Workers</p>
+            <a class="project-link" href="https://jpani.sikkim-rentire.workers.dev/">Visit JPani <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="project-art product-art"><img src="./assets/jpani-home.jpg" alt="JPani homepage with a Namchi meal spread and ordering options" width="1006" height="675" loading="lazy"></div>
+        </article>
+      </div>
+    </section>
+    <section class="about shell" id="about" aria-labelledby="about-title">
+      <div>
+        <h2 id="about-title" class="scroll-title"><span>How Darpan</span> <span>builds</span></h2>
+        <p>Darpan starts with a small prototype and tries to break it early. With ARGUS, that means checking what Blender rendered. With JPani, it means working through what happens after someone taps “Order.”</p>
+      </div>
+      <dl class="disciplines">
+        <div><dt><a href="https://github.com/Beast-1/Project-NEVA#architecture">Project N.E.V.A <span aria-hidden="true">↗</span></a></dt><dd>A Python voice assistant prototype that remembers conversations and switches between local and cloud models.</dd></div>
+        <div><dt><a href="https://www.ijert.org/optical-character-recognition-systems-for-handwritten-text-ijertv15is041539">Handwriting recognition research <span aria-hidden="true">↗</span></a></dt><dd>Darpan co-authored a 2026 paper comparing classical machine learning classifiers with a convolutional neural network on handwritten characters.</dd></div>
+        <div><dt>UltimaScale</dt><dd>Darpan built a C++ benchmark with Direct3D 12 to test frame generation on older GPUs.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="contact" id="contact">
+    <div class="shell contact-inner">
+      <h2 class="scroll-title"><span>Contact</span> <span>Darpan</span></h2>
+      <a class="button" href="mailto:darpandahal111@gmail.com">Email Darpan <span aria-hidden="true">↗</span></a>
+      <div class="contact-bottom">
+        <span>Darpan Dahal</span>
+        <div><a href="https://github.com/Beast-1">GitHub</a><a href="https://www.linkedin.com/in/darpan-dahal-pbl/">LinkedIn</a><a href="#top">Back to top ↑</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
 </html>
