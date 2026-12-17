@@ -1,11 +1,19 @@
 'use strict';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const splitRail = matchMedia('(min-width: 761px) and (min-height: 641px)');
+const deckViewport = matchMedia('(min-width: 900px) and (min-height: 670px)');
 const hero = document.querySelector('.hero');
 const heroScene = document.querySelector('.hero-scene');
+const deck = document.querySelector('.work-stack');
+const stage = document.querySelector('.work-stage');
 const cards = [...document.querySelectorAll('.project')];
-const projectPanels = cards.map(card => card.querySelector('.project-copy'));
+const projectAnchors = cards.map((card, index) => {
+  const marker = document.createElement('span');
+  marker.className = 'work-anchor';
+  marker.style.setProperty('--anchor-index', index);
+  marker.setAttribute('aria-hidden', 'true');
+  return { id: card.id, marker };
+});
 const headings = [...document.querySelectorAll('.scroll-title')];
 const tau = Math.PI * 2;
 const snap = tau / 6;
@@ -58,7 +66,9 @@ let targetTilt = 0;
 let targetPan = 0;
 let heroScroll = 0;
 let targetHeroScroll = 0;
-const projectMotion = cards.map(() => ({ progress: 0, target: 0 }));
+let pinnedDeck = false;
+let deckPosition = 0;
+let targetDeckPosition = 0;
 const headingMotion = headings.map(heading => [...heading.children].map(element => ({ element, value: 1, target: 1 })));
 let scrollReady = false;
 let scrollMoving = false;
@@ -236,17 +246,40 @@ function drawScene(scene, rotation, lean) {
   context.globalAlpha = 1;
 }
 
+function updateDeckMode() {
+  const enable = deckViewport.matches && !reduced.matches;
+  if (enable === pinnedDeck) return;
+  pinnedDeck = enable;
+  deck.classList.toggle('is-pinned', enable);
+  deck.style.setProperty('--deck-steps', cards.length - 1);
+  projectAnchors.forEach(({ id, marker }, index) => {
+    if (enable) {
+      cards[index].removeAttribute('id');
+      marker.id = id;
+      deck.append(marker);
+    } else {
+      marker.remove();
+      cards[index].id = id;
+    }
+  });
+  if (projectAnchors.some(({ id }) => location.hash === '#' + id)) {
+    document.getElementById(location.hash.slice(1)).scrollIntoView({ behavior: 'instant' });
+  }
+  scrollReady = false;
+}
+
 function updateLayout() {
+  updateDeckMode();
   const heroRect = hero.getBoundingClientRect();
   const vh = document.documentElement.clientHeight;
   const atBottom = Math.ceil(scrollY + vh) >= document.documentElement.scrollHeight - 2;
   targetHeroScroll = clamp(-heroRect.top / (heroRect.height * .78));
-  cards.forEach((card, index) => {
-    const art = card.querySelector('.project-art').getBoundingClientRect();
-    const pin = splitRail.matches && !reduced.matches;
-    const travel = pin ? vh * .53 + art.height * .58 : vh * .66;
-    projectMotion[index].target = clamp((vh * .94 - art.top) / travel);
-  });
+  if (pinnedDeck) {
+    const pinTop = parseFloat(getComputedStyle(stage).top);
+    const distance = deck.offsetHeight - stage.offsetHeight;
+    const progress = clamp((pinTop - deck.getBoundingClientRect().top) / Math.max(1, distance));
+    targetDeckPosition = progress * (cards.length - 1);
+  }
   headings.forEach((heading, index) => {
     const top = heading.getBoundingClientRect().top;
     headingMotion[index].forEach((part, partIndex) => {
@@ -276,20 +309,22 @@ function renderScroll(dt) {
   heroStyle.setProperty('--hero-scene-scale', 1 - exit * .1);
 
   let moving = heroScroll !== targetHeroScroll;
-  projectMotion.forEach((state, index) => {
-    state.progress = settle(state.progress, state.target);
-    moving ||= state.progress !== state.target;
-    const reveal = clamp(state.progress * 2.1);
-    const uncovered = 1 - (1 - reveal) ** 2;
-    const travel = splitRail.matches ? 100 : 32;
-    const style = cards[index].style;
-    style.setProperty('--art-reveal', `${(1 - uncovered) * 28}%`);
-    style.setProperty('--art-y', `${(state.progress - .5) * travel}px`);
-    style.setProperty('--art-scale', 1.08 - uncovered * .08);
-    style.setProperty('--art-glaze', .42 - uncovered * .3);
-    style.setProperty('--project-type-y', `${(1 - uncovered) * 15}px`);
-    style.setProperty('--project-type-mask', `${(1 - uncovered) * 65 - 25}%`);
-  });
+  if (pinnedDeck) {
+    deckPosition = settle(deckPosition, targetDeckPosition);
+    moving ||= deckPosition !== targetDeckPosition;
+    const chapter = Math.floor(deckPosition);
+    const phase = deckPosition - chapter;
+    const glide = value => value * value * (3 - 2 * value);
+    const copyPosition = chapter + glide(clamp((phase - .13) / .7));
+    const artPosition = chapter + glide(clamp((phase - .18) / .7));
+    cards.forEach((card, index) => {
+      const offset = index - artPosition;
+      card.style.setProperty('--copy-track-y', `${(index - copyPosition) * 108}%`);
+      card.style.setProperty('--art-track-y', `${offset * 108}%`);
+      card.style.setProperty('--art-y', `${clamp(offset, -1, 1) * -32}px`);
+      card.style.setProperty('--art-scale', 1 + clamp(Math.abs(offset)) * .04);
+    });
+  }
 
   headingMotion.flat().forEach(part => {
     part.value = settle(part.value, part.target);
@@ -356,12 +391,6 @@ const visibility = new IntersectionObserver(entries => {
 
 const sizing = new ResizeObserver(entries => {
   entries.forEach(({ target, contentRect }) => {
-    if (target.classList.contains('project-copy')) {
-      const height = target.offsetHeight;
-      target.style.setProperty('--project-copy-half', `${height / 2}px`);
-      target.classList.toggle('oversize', height > document.documentElement.clientHeight - 105);
-      return;
-    }
     const scene = scenes.find(item => item.canvas === target);
     const resolution = Math.min(devicePixelRatio || 1, 1.65);
     scene.width = contentRect.width;
@@ -377,7 +406,15 @@ for (const { canvas } of scenes) {
   visibility.observe(canvas);
   sizing.observe(canvas);
 }
-projectPanels.forEach(panel => sizing.observe(panel));
+stage.addEventListener('focusin', event => {
+  if (!pinnedDeck) return;
+  const index = cards.indexOf(event.target.closest('.project'));
+  if (index >= 0 && Math.abs(deckPosition - index) > .07) {
+    projectAnchors[index].marker.scrollIntoView({ behavior: 'instant' });
+    scrollReady = false;
+    relayout();
+  }
+});
 
 hero.addEventListener('pointermove', event => {
   if (drag?.id === event.pointerId) {
@@ -441,7 +478,7 @@ reduced.addEventListener('change', () => {
   drag = null;
   relayout();
 });
-splitRail.addEventListener('change', relayout);
+deckViewport.addEventListener('change', relayout);
 window.addEventListener('scroll', relayout, { passive: true });
 window.addEventListener('resize', relayout);
 relayout();

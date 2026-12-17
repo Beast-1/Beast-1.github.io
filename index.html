@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0e18">
-  <meta name="description" content="Darpan Dahal builds AI systems and web products from Sikkim, India. Explore ARGUS, a prompt-to-3D pipeline for Blender, and his work for businesses in Namchi and Kalimpong.">
+  <meta name="description" content="A portfolio of AI systems and web products developed in Sikkim, India, including a prompt-to-3D pipeline for Blender and web apps for Namchi and Kalimpong.">
   <title>Darpan Dahal — AI Engineer &amp; Full-Stack Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./motion.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=project-deck">
+  <script type="module" src="./motion.js?v=project-deck"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
         </div>
       </div>
       <div class="hero-footer">
-        <p>Based in Sikkim, India, Darpan builds AI tools that turn prompts into 3D assets and web apps for everything from renting a place to getting dinner delivered.</p>
+        <p>From Sikkim, India, AI tools have been built to turn prompts into 3D assets. Web apps have been developed for property rentals, local delivery, and errands.</p>
         <a class="button hero-link" href="#work">Selected work <span aria-hidden="true">↓</span></a>
       </div>
     </section>
@@ -55,64 +55,66 @@
         <h2 id="work-title" class="scroll-title"><span>Selected</span> <span>work</span></h2>
       </div>
       <div class="work-stack shell">
-        <article class="project project-argus" id="argus">
-          <div class="project-copy">
-            <p class="project-kind">Text-to-3D</p>
-            <h3>ARGUS</h3>
-            <p>ARGUS turns prompts like “a weathered wooden crate with rope handles” into Blender assets. It checks renders from several angles and rebuilds any parts that fail before exporting a GLB.</p>
-            <p class="stack">Python · Blender · Gemini</p>
-            <a class="project-link" href="https://github.com/Beast-1/ARGUS#how-it-works">See how ARGUS works <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="project-art argus-art" aria-hidden="true"><canvas class="wireform" data-scene="argus"></canvas></div>
-        </article>
-        <article class="project project-rentire">
-          <div class="project-copy">
-            <p class="project-kind">Property marketplace</p>
-            <h3>Rentire</h3>
-            <p>Darpan built Rentire to make it easier to find a place in Namchi. It brings listings, accounts, and bookings together, with a flat commission per booking.</p>
-            <p class="stack">Cloudflare Workers · Supabase</p>
-            <a class="project-link" href="https://rentire.casuall.workers.dev">Visit Rentire <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="project-art product-art"><img src="./assets/rentire.webp" alt="Rentire property marketplace homepage" loading="lazy"></div>
-        </article>
-        <article class="project project-himalayan">
-          <div class="project-copy">
-            <p class="project-kind">Real estate platform</p>
-            <h3>Himalayan Properties</h3>
-            <p>Darpan built this property site for Kalimpong and the tools behind it. Staff receive invites through a Telegram bot and can review listings before they go public.</p>
-            <p class="stack">React · SEO · Telegram bot</p>
-            <a class="project-link" href="https://himalayanproperties.co.in">Visit Himalayan Properties <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="project-art product-art"><img src="./assets/himalayan-properties.webp" alt="Himalayan Properties real estate homepage" loading="lazy"></div>
-        </article>
-        <article class="project project-jpani" id="jpani">
-          <div class="project-copy">
-            <p class="project-kind">Delivery &amp; errands</p>
-            <h3>JPani</h3>
-            <p>Hot momos, a grocery run, or keys that need to get across town. Darpan built JPani’s web app so people in Namchi can book a delivery or send the team a custom errand.</p>
-            <p class="stack">TanStack Start · Supabase · Cloudflare Workers</p>
-            <a class="project-link" href="https://jpani.sikkim-rentire.workers.dev/">Visit JPani <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="project-art product-art"><img src="./assets/jpani-home.jpg" alt="JPani homepage with a Namchi meal spread and ordering options" width="1006" height="675" loading="lazy"></div>
-        </article>
+        <div class="work-stage">
+          <article class="project project-argus" id="argus">
+            <div class="project-copy">
+              <p class="project-kind">Text-to-3D</p>
+              <h3>ARGUS</h3>
+              <p>A text-to-3D pipeline has been developed for Blender. It has been designed to check renders from several angles, rebuild parts that fail those checks, and export the result as a GLB.</p>
+              <p class="stack">Python · Blender · Gemini</p>
+              <a class="project-link" href="https://github.com/Beast-1/ARGUS#how-it-works">See how ARGUS works <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="project-art argus-art" aria-hidden="true"><canvas class="wireform" data-scene="argus"></canvas></div>
+          </article>
+          <article class="project project-rentire" id="rentire">
+            <div class="project-copy">
+              <p class="project-kind">Property marketplace</p>
+              <h3>Rentire</h3>
+              <p>A property marketplace has been built for Namchi. Listings, accounts, and bookings have been brought together with a flat commission per booking.</p>
+              <p class="stack">Cloudflare Workers · Supabase</p>
+              <a class="project-link" href="https://rentire.casuall.workers.dev">Visit Rentire <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="project-art product-art"><img src="./assets/rentire.webp" alt="Rentire property marketplace homepage" loading="lazy"></div>
+          </article>
+          <article class="project project-himalayan" id="himalayan-properties">
+            <div class="project-copy">
+              <p class="project-kind">Real estate platform</p>
+              <h3>Himalayan Properties</h3>
+              <p>A property site has been built for Kalimpong. A Telegram bot has been set up to invite staff, and an approval step has been added for new listings.</p>
+              <p class="stack">React · SEO · Telegram bot</p>
+              <a class="project-link" href="https://himalayanproperties.co.in">Visit Himalayan Properties <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="project-art product-art"><img src="./assets/himalayan-properties.webp" alt="Himalayan Properties real estate homepage" loading="lazy"></div>
+          </article>
+          <article class="project project-jpani" id="jpani">
+            <div class="project-copy">
+              <p class="project-kind">Delivery &amp; errands</p>
+              <h3>JPani</h3>
+              <p>A delivery app has been developed for Namchi to handle meals, groceries, and parcel pickups. A separate Genie flow has been built for custom errands.</p>
+              <p class="stack">TanStack Start · Supabase · Cloudflare Workers</p>
+              <a class="project-link" href="https://jpani.sikkim-rentire.workers.dev/">Visit JPani <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="project-art product-art"><img src="./assets/jpani-home.jpg" alt="JPani homepage with a Namchi meal spread and ordering options" width="1006" height="675" loading="lazy"></div>
+          </article>
+        </div>
       </div>
     </section>
     <section class="about shell" id="about" aria-labelledby="about-title">
       <div>
-        <h2 id="about-title" class="scroll-title"><span>How Darpan</span> <span>builds</span></h2>
-        <p>Darpan starts with a small prototype and tries to break it early. With ARGUS, that means checking what Blender rendered. With JPani, it means working through what happens after someone taps “Order.”</p>
+        <h2 id="about-title" class="scroll-title"><span>How we</span> <span>build</span></h2>
+        <p>We start with a small prototype and try to break it early. With ARGUS, we check what Blender has actually rendered. With JPani, we trace what happens after someone taps “Order.”</p>
       </div>
       <dl class="disciplines">
-        <div><dt><a href="https://github.com/Beast-1/Project-NEVA#architecture">Project N.E.V.A <span aria-hidden="true">↗</span></a></dt><dd>A Python voice assistant prototype that remembers conversations and switches between local and cloud models.</dd></div>
-        <div><dt><a href="https://www.ijert.org/optical-character-recognition-systems-for-handwritten-text-ijertv15is041539">Handwriting recognition research <span aria-hidden="true">↗</span></a></dt><dd>Darpan co-authored a 2026 paper comparing classical machine learning classifiers with a convolutional neural network on handwritten characters.</dd></div>
-        <div><dt>UltimaScale</dt><dd>Darpan built a C++ benchmark with Direct3D 12 to test frame generation on older GPUs.</dd></div>
+        <div><dt><a href="https://github.com/Beast-1/Project-NEVA#architecture">Project N.E.V.A <span aria-hidden="true">↗</span></a></dt><dd>A Python voice assistant has been prototyped with conversation memory and support for local and cloud models.</dd></div>
+        <div><dt><a href="https://www.ijert.org/optical-character-recognition-systems-for-handwritten-text-ijertv15is041539">Handwriting recognition research <span aria-hidden="true">↗</span></a></dt><dd>Classical classifiers have been compared with a convolutional neural network on handwritten characters. The results have been published in a co-authored paper.</dd></div>
+        <div><dt>UltimaScale</dt><dd>A C++ benchmark has been built with Direct3D 12 to test whether frame generation is viable on older GPUs.</dd></div>
       </dl>
     </section>
   </main>
   <footer class="contact" id="contact">
     <div class="shell contact-inner">
-      <h2 class="scroll-title"><span>Contact</span> <span>Darpan</span></h2>
-      <a class="button" href="mailto:darpandahal111@gmail.com">Email Darpan <span aria-hidden="true">↗</span></a>
+      <h2 class="scroll-title"><span>Get in</span> <span>touch</span></h2>
+      <a class="button" href="mailto:darpandahal111@gmail.com">Email <span aria-hidden="true">↗</span></a>
       <div class="contact-bottom">
         <span>Darpan Dahal</span>
         <div><a href="https://github.com/Beast-1">GitHub</a><a href="https://www.linkedin.com/in/darpan-dahal-pbl/">LinkedIn</a><a href="#top">Back to top ↑</a></div>

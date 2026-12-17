@@ -109,34 +109,35 @@ h2 { font-size: clamp(3.2rem, 8.7vw, 9rem); letter-spacing: -.077em; line-height
   clip-path: inset(-14% -12% var(--title-mask, -25%) -8%);
 }
 .work-header p { color: #4b5479; padding-bottom: .3rem; line-height: 1.45; }
-.work-stack { display: grid; padding-inline: 0; border-block: 1px solid #151a3528; }
+.work-stage { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); }
 .project {
   display: grid;
-  grid-template-columns: minmax(19rem, .8fr) 1.2fr;
-  min-height: 34rem;
+  grid-template-columns: minmax(18rem, .75fr) 1.25fr;
+  gap: clamp(.9rem, 2vw, 1.65rem);
+  min-height: 28rem;
 }
 .project-copy {
-  align-self: start;
   display: flex;
   flex-direction: column;
   align-items: start;
-  padding: 2rem clamp(1.75rem, 4vw, 4rem) 2rem var(--edge);
+  justify-content: center;
+  padding: clamp(1.25rem, 3.2vw, 3.5rem);
+  border: 1px solid #555f8954;
+  border-radius: .9rem;
+  background: #eef0fb;
 }
-.project + .project .project-copy { border-top: 1px solid #151a3528; }
 .project-kind { color: #4b5479; }
-.project-copy .project-kind, .project-copy h3 {
-  transform: translateY(var(--project-type-y, 0px));
-  clip-path: inset(-12% -12% var(--project-type-mask, -25%) -8%);
-}
-.project-copy:focus-within > :is(.project-kind, h3) { transform: none; clip-path: none; }
-.project h3 { font-weight: 600; font-size: clamp(2.65rem, 5.1vw, 5.6rem); line-height: .98; letter-spacing: -.07em; margin-block: 1rem; }
+.project h3 { font-weight: 600; font-size: clamp(2.5rem, 4.45vw, 5.6rem); line-height: .98; letter-spacing: -.07em; margin-block: 1rem; }
 .project-copy > p:not([class]) { max-width: 24rem; line-height: 1.55; }
 .stack { margin-top: 1.5rem; opacity: .82; }
 .project-link { margin-top: 1.55rem; padding-bottom: .3rem; border-bottom: 1px solid; font-weight: 600; }
 .project-link span { display: inline-block; margin-left: .35rem; transition: transform .25s; }
 .project-link:hover span { transform: translate(.16rem, -.16rem); }
 .argus-art {
-  background: radial-gradient(ellipse at 50% 53%, #424d9a, #242a56 45%, #171d3a 75%);
+  background:
+    radial-gradient(ellipse at 50% 53%, #4553a4, transparent 67%),
+    repeating-linear-gradient(0deg, #ffffff0b 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, #ffffff0b 0 1px, transparent 1px 28px), #171d3a;
   min-height: 25rem;
 }
 .project-art {
@@ -146,6 +147,8 @@ h2 { font-size: clamp(3.2rem, 8.7vw, 9rem); letter-spacing: -.077em; line-height
   display: grid;
   align-items: stretch;
   isolation: isolate;
+  border: 1px solid #23284f46;
+  border-radius: .9rem;
 }
 .project-art::after {
   content: '';
@@ -156,13 +159,17 @@ h2 { font-size: clamp(3.2rem, 8.7vw, 9rem); letter-spacing: -.077em; line-height
   opacity: var(--art-glaze, .25);
 }
 .project-art canvas { transform: translateY(var(--art-y, 0px)) scale(var(--art-scale, 1)); }
-.product-art { place-items: center; padding: clamp(1rem, 4vw, 4rem); background: var(--art-back); }
+.product-art {
+  place-items: center;
+  padding: clamp(1rem, 3.5vw, 3.5rem);
+  background: radial-gradient(ellipse at 42% 32%, #ffffff52, transparent 73%), var(--art-back);
+}
 .project-rentire .product-art { --art-back: #9baebc; }
 .project-himalayan .product-art { --art-back: #b5a291; }
 .project-jpani .product-art { --art-back: #b67b53; }
 .product-art img {
-  width: 100%; height: auto; display: block; box-shadow: 0 1.6rem 2.4rem #151a3543;
-  clip-path: inset(0 0 var(--art-reveal, 0%) 0);
+  width: 100%; max-height: 100%; height: auto; min-height: 0; object-fit: contain; display: block;
+  box-shadow: 0 1.6rem 2.4rem #151a3543; border-radius: .4rem;
   transform: translateY(var(--art-y, 0px)) scale(var(--art-scale, 1));
 }
 
@@ -190,12 +197,30 @@ h2 { font-size: clamp(3.2rem, 8.7vw, 9rem); letter-spacing: -.077em; line-height
 .contact-bottom { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4.5rem; border-top: 1px solid #151a354a; padding-top: 1.4rem; font-size: .87rem; }
 .contact-bottom a:hover { color: #243577; text-decoration: underline; }
 
-@media (min-width: 761px) and (min-height: 641px) and (prefers-reduced-motion: no-preference) {
-  .project { min-height: 96svh; }
-  .project-copy { position: sticky; top: max(calc(var(--header) + 1rem), calc(50svh - var(--project-copy-half, 10rem))); }
-  .project-copy.oversize { position: relative; top: auto; }
-  .project + .project .project-copy { border-top-color: transparent; }
+.work-stack.is-pinned {
+  --stage-height: min(72svh, 47rem);
+  --scroll-step: 67svh;
+  --pin-top: max(calc(var(--header) + 1rem), calc((100svh + var(--header) - var(--stage-height)) / 2));
+  position: relative;
+  height: calc(var(--stage-height) + var(--scroll-step) * var(--deck-steps));
 }
+.is-pinned .work-stage {
+  position: sticky;
+  top: var(--pin-top);
+  height: var(--stage-height);
+  display: block;
+  overflow: clip;
+}
+.is-pinned .project { position: absolute; inset: 0; min-height: 0; pointer-events: none; }
+.is-pinned .project-copy, .is-pinned .project-art { min-height: 0; pointer-events: auto; }
+.is-pinned .project-copy { transform: translate3d(0, var(--copy-track-y, 110%), 0); }
+.is-pinned .project-art { transform: translate3d(0, var(--art-track-y, 110%), 0); }
+.work-anchor {
+  position: absolute;
+  top: calc(var(--scroll-step) * var(--anchor-index));
+  scroll-margin-top: calc(var(--pin-top) - var(--header));
+}
+.work-stack:not(.is-pinned) :is(.project-art canvas, .product-art img) { transform: none; }
 @media (max-width: 760px) {
   :root { --header: 3.75rem; }
   .hero { min-height: auto; padding-block: calc(var(--header) + .75rem) 1.5rem; }
@@ -206,8 +231,7 @@ h2 { font-size: clamp(3.2rem, 8.7vw, 9rem); letter-spacing: -.077em; line-height
   .hero-footer { align-items: start; flex-direction: column; gap: .85rem; }
   .work-header { align-items: start; flex-direction: column; }
   .work-header p br { display: none; }
-  .project { grid-template-columns: 1fr; }
-  .project-copy { padding-inline: var(--edge); }
+  .project { grid-template-columns: 1fr; gap: .65rem; min-height: 0; }
   .project-art { min-height: 15rem; }
   .argus-art { height: 16rem; }
   .about { grid-template-columns: 1fr; }
@@ -223,7 +247,7 @@ h2 { font-size: clamp(3.2rem, 8.7vw, 9rem); letter-spacing: -.077em; line-height
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hero-scene, .hero-copy, .project-art canvas, .product-art img, .project-copy > :is(.project-kind, h3), .scroll-title span {
+  .hero-scene, .hero-copy, .project-art canvas, .product-art img, .scroll-title span {
     transform: none; scale: none; rotate: none; opacity: 1; clip-path: none;
   }
   .hero-stage { clip-path: none; }
