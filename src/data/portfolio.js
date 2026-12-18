@@ -1,3 +1,5 @@
+import publishedProjects from './published-projects.json'
+
 // ==== PLACEHOLDERS — confirm/replace before publishing ====
 export const GITHUB_USERNAME = 'Beast-1'
 export const PHONE_NUMBER = '' // digits only, intl format (e.g. "9779800000000"), fill in for WhatsApp link
@@ -32,6 +34,7 @@ export const certifications = [
 export const projectCategories = ['All', 'AI / ML', 'Product', 'Systems']
 
 export const projects = [
+  ...publishedProjects,
   {
     id: 'argus',
     year: '2026',

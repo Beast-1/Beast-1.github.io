@@ -1,0 +1,95 @@
+name: Publish portfolio project
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Project title (up to 55 characters)
+        required: true
+        type: string
+      description:
+        description: Public description (up to 310 characters)
+        required: true
+        type: string
+      category:
+        description: Category
+        required: true
+        type: choice
+        options:
+          - Product
+          - AI / ML
+          - Systems
+      status:
+        description: Project status
+        required: true
+        type: choice
+        options:
+          - Live
+          - Complete
+          - In Progress
+      link:
+        description: Public project or source URL (HTTPS)
+        type: string
+      image:
+        description: Direct public image URL (HTTPS)
+        type: string
+      tech:
+        description: Tools or technologies, separated by commas
+        type: string
+      year:
+        description: Four-digit year (defaults to the current year)
+        type: string
+
+permissions: {}
+
+jobs:
+  save:
+    if: github.repository == 'Beast-1/Beast-1.github.io' && github.ref == 'refs/heads/main' && github.actor_id == '66759456' && github.triggering_actor == github.actor
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Save project
+        env:
+          PROJECT_TITLE: ${{ inputs.title }}
+          PROJECT_DESCRIPTION: ${{ inputs.description }}
+          PROJECT_CATEGORY: ${{ inputs.category }}
+          PROJECT_STATUS: ${{ inputs.status }}
+          PROJECT_LINK: ${{ inputs.link }}
+          PROJECT_IMAGE: ${{ inputs.image }}
+          PROJECT_TECH: ${{ inputs.tech }}
+          PROJECT_YEAR: ${{ inputs.year }}
+        run: |
+          git config user.name 'Portfolio updates'
+          git config user.email 'portfolio-updates@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git switch --detach origin/main
+            node scripts/publish-project.mjs
+            if git diff --quiet -- src/data/published-projects.json; then
+              exit 0
+            fi
+            git add -- src/data/published-projects.json
+            git commit -m 'Add portfolio project'
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+          done
+          echo 'Could not publish after three safe attempts.'
+          exit 1
+  deploy:
+    needs: save
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Rebuild public portfolio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo Beast-1/Beast-1.github.io --ref main
