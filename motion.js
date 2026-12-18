@@ -1,11 +1,14 @@
 'use strict';
 
+import { appendPublishedProjects } from './project-cards.js';
+
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const deckViewport = matchMedia('(min-width: 900px) and (min-height: 670px)');
 const hero = document.querySelector('.hero');
 const heroScene = document.querySelector('.hero-scene');
 const deck = document.querySelector('.work-stack');
 const stage = document.querySelector('.work-stage');
+appendPublishedProjects(stage);
 const cards = [...document.querySelectorAll('.project')];
 const projectAnchors = cards.map((card, index) => {
   const marker = document.createElement('span');

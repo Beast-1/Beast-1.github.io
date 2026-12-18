@@ -167,6 +167,11 @@ h2 { font-size: clamp(3.2rem, 8.7vw, 9rem); letter-spacing: -.077em; line-height
 .project-rentire .product-art { --art-back: #9baebc; }
 .project-himalayan .product-art { --art-back: #b5a291; }
 .project-jpani .product-art { --art-back: #b67b53; }
+.project-added .product-art { --art-back: #b4bee2; }
+.project-cover-title {
+  max-width: 12ch; color: #242d55; font-size: clamp(2.3rem, 6vw, 6rem);
+  font-weight: 650; line-height: .97; letter-spacing: -.065em; text-align: center; overflow-wrap: anywhere;
+}
 .product-art img {
   width: 100%; max-height: 100%; height: auto; min-height: 0; object-fit: contain; display: block;
   box-shadow: 0 1.6rem 2.4rem #151a3543; border-radius: .4rem;
@@ -191,11 +196,89 @@ h2 { font-size: clamp(3.2rem, 8.7vw, 9rem); letter-spacing: -.077em; line-height
 .disciplines dt a span { color: var(--blue); }
 .disciplines dd { color: var(--muted); font-size: .94rem; line-height: 1.45; }
 .contact { background: #aebaff; color: #141b3d; }
-.contact-inner { padding-block: clamp(4rem, 10vw, 8.5rem) 2rem; }
+.contact-inner { padding-block: 1rem 2rem; }
+.contact-stage {
+  --contact-gap: clamp(3.5rem, 7vw, 5.25rem);
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: clamp(26rem, 85svh, 57rem);
+  text-align: center;
+}
+.contact-title {
+  position: absolute; inset: 0;
+  font-size: clamp(4.25rem, 15vw, 15rem); letter-spacing: -.085em; line-height: .82;
+  pointer-events: none;
+}
+.contact-title span { position: absolute; inset: 50% 0 auto; white-space: nowrap; }
+.contact-title span:first-child { transform: translateY(calc(-100% - var(--contact-gap))); }
+.contact-title span:last-child { transform: translateY(var(--contact-gap)); }
+.contact-plane { display: inline-block; width: .25em; height: .25em; margin-left: -.04em; vertical-align: .41em; }
+.contact-channels { position: relative; display: flex; gap: clamp(.55rem, 2vw, 1rem); }
+.contact-channels .button { margin: 0; min-width: clamp(7.3rem, 15vw, 11.5rem); }
 .contact .button { background: #151c3d; color: var(--paper); }
 .contact .button:hover { background: #303d76; }
-.contact-bottom { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4.5rem; border-top: 1px solid #151a354a; padding-top: 1.4rem; font-size: .87rem; }
+.contact button { font: inherit; font-weight: 600; cursor: pointer; border: 0; }
+.contact-bottom { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid #151a354a; padding-top: 1.4rem; font-size: .87rem; }
 .contact-bottom a:hover { color: #243577; text-decoration: underline; }
+.contact-dialog {
+  width: min(calc(100% - 1.5rem), 32rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: clamp(1.25rem, 4vw, 2.4rem);
+  border: 1px solid #5965a7;
+  border-radius: .9rem;
+  background: #e4e8fa;
+  color: #151a35;
+  color-scheme: light;
+}
+.contact-dialog::backdrop { background: #0b0e18b8; backdrop-filter: blur(8px); }
+.contact-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.contact-dialog h3 { font-size: clamp(1.5rem, 6vw, 2.3rem); letter-spacing: -.06em; }
+.contact button.contact-close { background: transparent; color: inherit; font-size: 1.55rem; padding: .25rem .65rem; }
+.contact-form { display: grid; gap: .55rem; margin-top: 1.2rem; }
+.contact-form label { margin-top: .55rem; font-size: .88rem; font-weight: 600; }
+.contact-form input, .contact-form textarea {
+  font: inherit;
+  padding: .65rem .8rem;
+  border: 1px solid #727da8;
+  border-radius: .35rem;
+  background: #f3f5ff;
+  color: inherit;
+  min-width: 0;
+}
+.contact-form textarea { resize: vertical; }
+.contact-form p { font-size: .84rem; line-height: 1.45; }
+.contact-form .button { justify-self: start; margin-top: .65rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-stage { --contact-ease: cubic-bezier(.33, 0, .2, 1); }
+  .contact-title span { transition: transform 1.08s var(--contact-ease); }
+  .contact-channels {
+    transition: opacity .54s ease .3s, transform .65s var(--contact-ease) .3s;
+  }
+  .contact-plane {
+    transition: opacity .4s ease .45s, transform .6s var(--contact-ease) .42s;
+  }
+  .contact-stage.awaiting-reveal:not(:focus-within) .contact-title span:first-child {
+    transform: translateY(calc(-100% - .22rem));
+  }
+  .contact-stage.awaiting-reveal:not(:focus-within) .contact-title span:last-child { transform: translateY(.22rem); }
+  .contact-stage.awaiting-reveal:not(:focus-within) .contact-channels {
+    opacity: 0;
+    transform: translate3d(0, .7rem, 0) scale(.985);
+    pointer-events: none;
+  }
+  .contact-stage.awaiting-reveal:not(:focus-within) .contact-plane {
+    opacity: 0;
+    transform: translate(-.45em, .22em) rotate(-10deg);
+  }
+  .contact-stage:focus-within :is(.contact-title span, .contact-channels, .contact-plane) { transition: none; }
+  .contact-dialog[open] { animation: contact-dialog-in .3s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes contact-dialog-in {
+    from { opacity: 0; transform: translateY(.7rem) scale(.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+}
 
 .work-stack.is-pinned {
   --stage-height: min(72svh, 47rem);
@@ -213,7 +296,11 @@ h2 { font-size: clamp(3.2rem, 8.7vw, 9rem); letter-spacing: -.077em; line-height
 }
 .is-pinned .project { position: absolute; inset: 0; min-height: 0; pointer-events: none; }
 .is-pinned .project-copy, .is-pinned .project-art { min-height: 0; pointer-events: auto; }
-.is-pinned .project-copy { transform: translate3d(0, var(--copy-track-y, 110%), 0); }
+.is-pinned .project-copy {
+  transform: translate3d(0, var(--copy-track-y, 110%), 0);
+  justify-content: safe center;
+  overflow-y: auto;
+}
 .is-pinned .project-art { transform: translate3d(0, var(--art-track-y, 110%), 0); }
 .work-anchor {
   position: absolute;
