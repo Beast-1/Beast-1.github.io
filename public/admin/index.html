@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Project Admin</title>
+  <style>
+    :root { color-scheme: dark; background: #0b0e18; color: #f2f4ff; font-family: system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 1.25rem; }
+    main { width: min(100%, 34rem); padding: clamp(1.5rem, 6vw, 3.5rem); border: 1px solid #b6b6d14a; background: #151c3d; }
+    h1 { margin: 0; font-size: clamp(2.25rem, 7vw, 4.25rem); line-height: 1; letter-spacing: -.065em; }
+    p { color: #c5c9dc; line-height: 1.6; margin: 1.35rem 0; }
+    a { color: inherit; }
+    .publish { display: inline-flex; align-items: center; gap: 1.5rem; min-height: 3rem; padding: .65rem 1rem; border-radius: .3rem; background: #aebaff; color: #151a35; font-weight: 650; text-decoration: none; }
+    .publish:hover { background: #d0d7ff; }
+    :focus-visible { outline: 2px solid #f4fd9b; outline-offset: .3rem; }
+    .back { display: block; width: fit-content; margin-top: 1.7rem; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Project admin</h1>
+    <p>Sign in to GitHub as Beast-1, open <strong>Run workflow</strong>, and enter the project details. Published entries appear in Projects after the site rebuilds.</p>
+    <a class="publish" href="https://github.com/Beast-1/Beast-1.github.io/actions/workflows/publish-project.yml">Add a project <span aria-hidden="true">↗</span></a>
+    <a class="back" href="../">Back to portfolio</a>
+  </main>
+</body>
+</html>
